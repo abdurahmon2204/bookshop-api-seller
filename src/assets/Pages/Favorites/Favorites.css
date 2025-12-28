@@ -1,0 +1,141 @@
+/* FavoriteBooks.css */
+
+.favorites-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.favorites-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.favorites-list {
+    display: grid;
+    /* Kitoblarni 3 ustunda joylashtirish uchun */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+
+.favorite-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.book-image-wrapper {
+    width: 100%;
+    height: 250px; /* Rasmlar uchun bir xil balandlikni belgilash */
+    margin-bottom: 15px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.book-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Rasmni to'ldirish va buzilmaslik uchun */
+    display: block;
+}
+
+.book-info {
+    margin-bottom: 15px;
+}
+
+.book-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 5px 0;
+    color: #007bff; /* Kitob nomini ajratish */
+}
+
+.book-author {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.remove-btn {
+    padding: 10px 20px;
+    background-color: #ff4d4d; /* Qizil rang - o'chirish uchun */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Kartaning to'liq kengligini olishi uchun */
+    max-width: 200px;
+}
+
+.remove-btn:hover {
+    background-color: #cc0000;
+}
+
+/* Bo'sh ro'yxat uchun stil */
+.no-favorites {
+    text-align: center;
+    padding: 50px;
+    background: #f8f8f8;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+    margin-top: 30px;
+}
+
+.no-favorites p {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.no-favorites a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.no-favorites a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive dizayn */
+@media (max-width: 768px) {
+    .favorites-list {
+        grid-template-columns: 1fr; /* Kichik ekranlarda bir ustun */
+    }
+    .favorite-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+    }
+    .book-image-wrapper {
+        width: 100px;
+        height: 150px;
+        margin-right: 15px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    .remove-btn {
+        max-width: none;
+        margin-top: 10px;
+    }
+}

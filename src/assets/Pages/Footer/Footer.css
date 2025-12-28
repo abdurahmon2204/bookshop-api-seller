@@ -1,0 +1,341 @@
+.footer {
+  background-color: #F5EFEF;
+  color: #000000;
+  padding: 60px 0 0 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.footer-section {
+  padding: 0 15px;
+}
+
+.ready-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.phone-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.phone-icon {
+  color: #8B4513;
+  font-size: 1.2rem;
+}
+
+.phone-link {
+  color: #333333;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.phone-link:hover {
+  color: #8B4513;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #666666;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #8B4513;
+  transform: translateX(5px);
+}
+
+.security-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lock-icon {
+  color: #228B22;
+  font-size: 1.2rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.security-text {
+  color: #666666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.payment-methods {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.payment-icon {
+  color: #333333;
+  font-size: 2.5rem;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.payment-icon:hover {
+  opacity: 1;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(139, 69, 19, 0.1);
+  border-radius: 50%;
+  color: #8B4513;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  background: #8B4513;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+.copyright-section {
+  background-color: #E8DCDC;
+  margin-top: 60px;
+  padding: 25px 0;
+  border-top: 1px solid #D9C9C9;
+}
+
+.copyright-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyright-text {
+  color: #666666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.edit-link {
+  color: #8B4513;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  padding: 8px 16px;
+  border: 1px solid #8B4513;
+  border-radius: 4px;
+}
+
+.edit-link:hover {
+  background: #8B4513;
+  color: #FFFFFF;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  
+  .ready-title {
+    font-size: 2rem;
+  }
+  
+  .phone-link {
+    font-size: 1rem;
+  }
+  
+  .copyright-container {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .footer-section {
+    padding: 0;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 50px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    padding: 0 24px;
+  }
+
+  .ready-title {
+    font-size: 2.1rem;
+    text-align: left;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .phone-link {
+    font-size: 1rem;
+  }
+
+  .payment-icon {
+    font-size: 2.2rem;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+
+  .copyright-container {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding-top: 40px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0 18px; /* MUHIM FIX */
+  }
+
+  .footer-section {
+    padding: 0;
+    text-align: center;
+  }
+
+  .ready-title {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+
+  .phone-section {
+    justify-content: center;
+  }
+
+  .phone-link {
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+
+  .footer-links li {
+    margin-bottom: 10px;
+  }
+
+  .footer-links a {
+    font-size: 0.9rem;
+  }
+
+  .security-info {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .payment-methods {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .payment-icon {
+    font-size: 2.1rem;
+  }
+
+  .social-icons {
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .copyright-section {
+    margin-top: 40px;
+    padding: 20px 0;
+  }
+
+  .copyright-text {
+    font-size: 0.85rem;
+  }
+
+  .edit-link {
+    font-size: 0.85rem;
+    padding: 7px 14px;
+  }
+}

@@ -1,0 +1,320 @@
+.book-catalog-container {
+    padding: 30px; 
+    font-family: 'Poppins', sans-serif;
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.book-catalog-container h1 {
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    font-weight: 800;
+    border-bottom: 4px solid #ff4b2b;
+    display: inline-block;
+    padding-bottom: 8px;
+    font-size: 2.5em;
+}
+
+.loading-message h2 {
+    color: #007bff;
+}
+
+.error-message {
+    background-color: #fdd;
+    border: 1px solid #f00;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    gap: 35px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.book-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 450px;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.book-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-bottom: 4px solid #007bff;
+}
+
+.no-image-placeholder {
+    width: 100%;
+    height: 300px;
+    background-color: #e9ecef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed #ced4da;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.book-content {
+    padding: 15px 20px 20px; 
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.book-content h2 {
+    color: #343a40;
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.book-content .author {
+    font-size: 0.9em;
+    color: #007bff;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.book-content .price {
+    font-size: 1.1em;
+    font-weight: 800;
+    color: #ff4b2b;
+    margin-top: auto;
+}
+/* AllBooks.css fayliga qo'shiladi */
+
+.search-bar-container {
+    padding: 15px 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%; /* Katta ekranlar uchun o'zgartirish mumkin */
+    max-width: 600px; /* Maksimal kenglik */
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 20px; /* Yumaloq burchaklar */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #007bff; /* Focus bo'lganda ko'k rang */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+/* ... Qolgan AllBooks.css uslublari ... */
+/* AllBooks.css fayliga qo'shiladigan yangi stillar */
+
+.book-card {
+    position: relative; /* Favorite tugmasini joylashtirish uchun */
+    /* Qolgan kart stili bu yerda qoladi */
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.favorite-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Sevimli ikonkani o'lchami */
+.favorite-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Tugma bosilganda (sevimli qilinganda) rangini o'zgartirish */
+.favorite-btn.is-favorite {
+    background-color: #fff0f0; /* Yengil pushti fon */
+    border-color: #ff4d4d;
+}
+
+/* Sevimli bo'lgan holatda ikonka rangini qizilga o'zgartirish (filter yordamida) */
+/* Yuqoridagi JS kodida `style` ichida berilgan filter bu yerda CSS klass sifatida ishlatildi */
+.favorite-btn.is-favorite img {
+    /* Bu filterni JS style o'rniga CSS ga ko'chirish yaxshiroq, 
+       lekin oddiy qizil rang uchun shu yerda berilgan filter ham ishlaydi: */
+    filter: brightness(0) saturate(100%) invert(14%) sepia(85%) saturate(7500%) hue-rotate(345deg) brightness(101%) contrast(124%); 
+}
+
+/* ======================================================= */
+/* ====== RESPONSIVE DESIGN (MOBIL UCHUN MOSLASH) ====== */
+/* ======================================================= */
+
+/* Umumiy mobil qurilmalar uchun (max 768px gacha) */
+@media (max-width: 768px) {
+    .book-catalog-container {
+        padding: 20px;
+    }
+
+    .book-catalog-container h1 {
+        font-size: 2.1em;
+        margin-bottom: 30px;
+    }
+
+    .search-input {
+        max-width: 100%;
+        font-size: 15px;
+        padding: 10px 14px;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+    }
+
+    .book-card {
+        min-height: 420px;
+    }
+
+    .book-image,
+    .no-image-placeholder {
+        height: 260px;
+    }
+
+    .book-content {
+        padding: 14px 16px 18px;
+    }
+
+    .book-content h2 {
+        font-size: 1.2em;
+    }
+
+    .book-content .author {
+        font-size: 0.85em;
+    }
+
+    .book-content .price {
+        font-size: 1.05em;
+    }
+
+    .favorite-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .favorite-btn img {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Umumiy container – chekkadan nafasi bor */
+    .book-catalog-container {
+        padding: 16px 40px; /* MUHIM */
+        margin-left: 40px;
+    }
+
+    /* Sarlavha */
+    .book-catalog-container h1 {
+        font-size: 1.7em;
+        margin-bottom: 22px;
+        border-bottom-width: 3px;
+    }
+
+    /* Search */
+    .search-bar-container {
+        padding: 0 6px;
+        margin-bottom: 16px;
+    }
+
+    .search-input {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px 14px;
+        border-radius: 18px;
+    }
+
+    /* GRID – yonlardan joy qoldiramiz */
+    .books-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 0 6px; /* ASOSIY FIX */
+    }
+
+    /* Card */
+    .book-card {
+        min-height: auto;
+        border-radius: 14px;
+    }
+
+    /* Rasm */
+    .book-image,
+    .no-image-placeholder {
+        height: 220px;
+        border-radius: 14px 14px 0 0;
+    }
+
+    /* Content */
+    .book-content {
+        padding: 15px 16px 18px;
+    }
+
+    .book-content h2 {
+        font-size: 1.1em;
+        line-height: 1.35;
+    }
+
+    .book-content .author {
+        font-size: 0.82em;
+        margin-bottom: 12px;
+    }
+
+    .book-content .price {
+        font-size: 1em;
+    }
+
+    /* Favorite tugma */
+    .favorite-btn {
+        width: 34px;
+        height: 34px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .favorite-btn img {
+        width: 16px;
+        height: 16px;
+    }
+}
