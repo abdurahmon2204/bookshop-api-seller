@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Cart.css'; 
 
-const SERVER_URL = "http://localhost:5000"; 
+const SERVER_URL = "https://my-backend-2-1piv.onrender.com"; 
 
 const loadCart = () => {
     try {

@@ -56,6 +56,7 @@ function BookCatalogThen() {
 
     useEffect(() => {
         fetch(`${SERVER_URL}/api/books`)
+        
           .then(response => {
             if (!response.ok) {
               throw new Error(`HTTP xatosi! Status: ${response.status}`);

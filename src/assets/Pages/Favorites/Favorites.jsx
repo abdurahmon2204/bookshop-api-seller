@@ -25,6 +25,7 @@ function FavoriteBooks() {
     // Holatni localStorage'dan olingan sevimli kitoblar bilan boshlaymiz
     const [favorites, setFavorites] = useState(loadFavorites);
 
+    const SERVER_URL = "https://my-backend-2-1piv.onrender.com";
     // useEffect komponenta yuklanganda sevimli kitoblarni yangilaydi
     useEffect(() => {
         setFavorites(loadFavorites());
@@ -52,8 +53,15 @@ function FavoriteBooks() {
                     {favorites.map((book) => (
                         <div key={book._id} className='favorite-card'>
                             <div className="book-image-wrapper">
-                                {/* Kitob rasmini ko'rsatish */}
-                                <img src={book.image || './default-book.png'} alt={book.title} className="book-image" />
+                                {book.image ? (
+                                    <img 
+                                        src={`${SERVER_URL}${book.image}`} 
+                                        alt={book.title} 
+                                        className="book-image"
+                                    />
+                                ) : (
+                                    <div className="no-image-placeholder">Rasm Yo'q</div>
+                                )}
                             </div>
                             <div className="book-info">
                                 <p className='book-title'>**{book.title}**</p>
